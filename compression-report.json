@@ -1,0 +1,44 @@
+{
+  "timestamp": "2025-09-30T11:57:40.919Z",
+  "configuration": {
+    "inputDir": "./public",
+    "outputDir": "./dist",
+    "methods": [
+      "brotli",
+      "gzip",
+      "deflate"
+    ],
+    "extensions": 9
+  },
+  "results": {
+    "filesProcessed": 13,
+    "totalOriginalSize": 566772,
+    "compressionResults": {
+      "gzip": 138052,
+      "brotli": 126822,
+      "deflate": 137896,
+      "lzma": 0,
+      "lz4": 0,
+      "zstd": 0,
+      "sevenzip": 0
+    },
+    "errors": []
+  },
+  "summary": {
+    "gzip": {
+      "compressedSize": 138052,
+      "compressionRatio": 75.64240999908253,
+      "spaceSaved": 428720
+    },
+    "brotli": {
+      "compressedSize": 126822,
+      "compressionRatio": 77.62380639834008,
+      "spaceSaved": 439950
+    },
+    "deflate": {
+      "compressedSize": 137896,
+      "compressionRatio": 75.66993429456642,
+      "spaceSaved": 428876
+    }
+  }
+}

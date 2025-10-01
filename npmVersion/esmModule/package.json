@@ -1,0 +1,71 @@
+{
+  "name": "context-bootstrap-compressor",
+  "version": "2.0.0",
+  "description": "Advanced multi-format file compressor with Sharp image optimization and FFmpeg video compression",
+  "main": "compress.mjs",
+  "type": "module",
+  "bin": {
+    "context-compress": "./compress.mjs"
+  },
+  "scripts": {
+    "start": "node compress.mjs",
+    "setup": "node compress.mjs --setup",
+    "compress": "node compress.mjs",
+    "compress:fast": "node compress.mjs -p fast",
+    "compress:balanced": "node compress.mjs -p balanced",
+    "compress:ultra": "node compress.mjs -p ultra",
+    "compress:web": "node compress.mjs -p web",
+    "show-config": "node compress.mjs --show-config",
+    "show-profiles": "node compress.mjs --profiles",
+    "create-sample": "node compress.mjs --create-sample",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "compression",
+    "gzip",
+    "brotli",
+    "image-optimization",
+    "video-compression",
+    "sharp",
+    "ffmpeg",
+    "build-tools",
+    "web-optimization",
+    "cli",
+    "interactive"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "inquirer": "^12.9.6",
+    "sharp": "^0.34.4"
+  },
+  "optionalDependencies": {
+    "lzma-native": "^8.0.6"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "your-repo-url"
+  },
+  "bugs": {
+    "url": "your-repo-url/issues"
+  },
+  "homepage": "your-repo-url#readme",
+  "files": [
+    "compress.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "preferGlobal": false,
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ]
+}

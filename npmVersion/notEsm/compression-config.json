@@ -1,0 +1,340 @@
+{
+  "version": "2.0.0",
+  "inputDir": "./public",
+  "outputDir": "./compressed",
+  "extensions": {
+    "text": [
+      ".js",
+      ".css",
+      ".html",
+      ".htm",
+      ".json",
+      ".xml",
+      ".svg",
+      ".txt",
+      ".md"
+    ],
+    "fonts": [
+      ".woff",
+      ".woff2",
+      ".ttf",
+      ".otf"
+    ],
+    "images": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".gif",
+      ".webp",
+      ".bmp",
+      ".tiff",
+      ".avif"
+    ],
+    "videos": [
+      ".mp4",
+      ".webm",
+      ".avi",
+      ".mov",
+      ".mkv",
+      ".flv",
+      ".wmv",
+      ".m4v",
+      ".3gp"
+    ],
+    "audio": [
+      ".mp3",
+      ".wav",
+      ".ogg",
+      ".aac",
+      ".flac",
+      ".m4a"
+    ],
+    "archives": [
+      ".zip",
+      ".rar",
+      ".7z",
+      ".tar",
+      ".gz"
+    ],
+    "all": [
+      ".js",
+      ".css",
+      ".html",
+      ".htm",
+      ".json",
+      ".xml",
+      ".svg",
+      ".txt",
+      ".md",
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".gif",
+      ".webp",
+      ".bmp",
+      ".tiff",
+      ".avif"
+    ],
+    "skip": []
+  },
+  "methods": {
+    "enabled": [
+      "brotli",
+      "gzip"
+    ],
+    "disabled": [
+      "lzma",
+      "lz4",
+      "zstd",
+      "sevenzip"
+    ]
+  },
+  "profiles": {
+    "fast": {
+      "description": "Fast compression with good ratios",
+      "methods": [
+        "gzip",
+        "lz4"
+      ],
+      "settings": {
+        "gzip": {
+          "level": 6
+        },
+        "lz4": {
+          "level": 1
+        }
+      },
+      "imageOptimization": {
+        "quality": 85,
+        "progressive": false,
+        "webp": false
+      },
+      "videoOptimization": {
+        "h264": {
+          "crf": 26,
+          "preset": "fast"
+        },
+        "enabled": false
+      }
+    },
+    "balanced": {
+      "description": "Balanced speed and compression",
+      "methods": [
+        "gzip",
+        "brotli"
+      ],
+      "settings": {
+        "gzip": {
+          "level": 9
+        },
+        "brotli": {
+          "quality": 8
+        }
+      },
+      "imageOptimization": {
+        "quality": 80,
+        "progressive": true,
+        "webp": true,
+        "avif": false
+      },
+      "videoOptimization": {
+        "h264": {
+          "crf": 23,
+          "preset": "medium"
+        },
+        "h265": {
+          "crf": 28,
+          "preset": "medium"
+        },
+        "enabled": true
+      }
+    },
+    "ultra": {
+      "description": "Maximum compression (slow)",
+      "methods": [
+        "brotli",
+        "lzma",
+        "zstd"
+      ],
+      "settings": {
+        "brotli": {
+          "quality": 11
+        },
+        "lzma": {
+          "level": 9
+        },
+        "zstd": {
+          "level": 19
+        }
+      },
+      "imageOptimization": {
+        "quality": 75,
+        "progressive": true,
+        "webp": true,
+        "avif": true,
+        "mozjpeg": true
+      },
+      "videoOptimization": {
+        "h264": {
+          "crf": 20,
+          "preset": "slow"
+        },
+        "h265": {
+          "crf": 25,
+          "preset": "slow"
+        },
+        "vp9": {
+          "crf": 28
+        },
+        "enabled": true
+      }
+    },
+    "web": {
+      "description": "Optimized for web assets",
+      "methods": [
+        "gzip",
+        "brotli"
+      ],
+      "extensions": {
+        "include": [
+          ".js",
+          ".css",
+          ".html",
+          ".json",
+          ".svg"
+        ],
+        "exclude": [
+          ".mp4",
+          ".jpg",
+          ".png"
+        ]
+      },
+      "settings": {
+        "gzip": {
+          "level": 9
+        },
+        "brotli": {
+          "quality": 11
+        }
+      },
+      "imageOptimization": {
+        "quality": 80,
+        "progressive": true,
+        "webp": true,
+        "avif": false
+      },
+      "videoOptimization": {
+        "enabled": false
+      }
+    }
+  },
+  "videoOptimization": {
+    "enabled": true,
+    "ffmpeg": {
+      "enabled": false,
+      "h264": {
+        "enabled": true,
+        "crf": 23,
+        "preset": "medium",
+        "profile": "high",
+        "maxBitrate": "2M"
+      },
+      "h265": {
+        "enabled": false,
+        "crf": 28,
+        "preset": "medium",
+        "maxBitrate": "1.5M"
+      },
+      "vp9": {
+        "enabled": false,
+        "crf": 30,
+        "bitrate": "1M"
+      },
+      "av1": {
+        "enabled": false,
+        "crf": 32,
+        "preset": 6,
+        "bitrate": "800k"
+      },
+      "audio": {
+        "codec": "aac",
+        "bitrate": "128k",
+        "channels": 2
+      },
+      "resize": {
+        "enabled": false,
+        "maxWidth": 1920,
+        "maxHeight": 1080,
+        "maintainAspect": true
+      }
+    }
+  },
+  "imageOptimization": {
+    "enabled": true,
+    "sharp": {
+      "enabled": true,
+      "jpeg": {
+        "quality": 80,
+        "progressive": true,
+        "mozjpeg": true
+      },
+      "png": {
+        "compressionLevel": 9,
+        "palette": true,
+        "effort": 10
+      },
+      "webp": {
+        "enabled": true,
+        "quality": 80,
+        "effort": 6
+      },
+      "avif": {
+        "enabled": false,
+        "quality": 75,
+        "effort": 9
+      },
+      "resize": {
+        "enabled": false,
+        "maxWidth": 1920,
+        "maxHeight": 1080,
+        "withoutEnlargement": true
+      }
+    },
+    "fallback": {
+      "png": {
+        "tools": [
+          "optipng",
+          "pngcrush"
+        ],
+        "settings": {
+          "optipng": [
+            "-o7",
+            "-strip",
+            "all"
+          ],
+          "pngcrush": [
+            "-reduce",
+            "-brute"
+          ]
+        }
+      },
+      "jpeg": {
+        "tools": [
+          "jpegoptim"
+        ],
+        "settings": {
+          "jpegoptim": [
+            "--strip-all",
+            "-m85"
+          ]
+        }
+      }
+    }
+  },
+  "reporting": {
+    "verbose": true,
+    "showProgress": true,
+    "saveReport": true,
+    "reportPath": "./compression-report.json"
+  }
+}

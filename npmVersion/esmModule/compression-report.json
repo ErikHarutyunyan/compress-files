@@ -1,0 +1,42 @@
+{
+  "timestamp": "2025-09-30T14:05:38.082Z",
+  "configuration": {
+    "inputDir": "./public",
+    "outputDir": "./compressed",
+    "methods": [
+      "brotli",
+      "gzip"
+    ],
+    "extensions": 17,
+    "sharpEnabled": true,
+    "ffmpegEnabled": false
+  },
+  "results": {
+    "filesProcessed": 14,
+    "totalOriginalSize": 624093,
+    "imageOptimizationSavings": 0,
+    "videoOptimizationSavings": 0,
+    "compressionResults": {
+      "gzip": 138052,
+      "brotli": 126822,
+      "deflate": 0,
+      "lzma": 0,
+      "lz4": 0,
+      "zstd": 0,
+      "sevenzip": 0
+    },
+    "errors": []
+  },
+  "summary": {
+    "gzip": {
+      "compressedSize": 138052,
+      "compressionRatio": 77.87957884481959,
+      "spaceSaved": 486041
+    },
+    "brotli": {
+      "compressedSize": 126822,
+      "compressionRatio": 79.67899015050641,
+      "spaceSaved": 497271
+    }
+  }
+}

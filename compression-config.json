@@ -1,0 +1,193 @@
+{
+  "version": "1.0.0",
+  "inputDir": "./public",
+  "outputDir": "./dist",
+  "extensions": {
+    "text": [
+      ".js",
+      ".css",
+      ".html",
+      ".htm",
+      ".json",
+      ".xml",
+      ".svg",
+      ".txt",
+      ".md"
+    ],
+    "fonts": [
+      ".woff",
+      ".woff2",
+      ".ttf",
+      ".otf"
+    ],
+    "images": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".gif",
+      ".webp",
+      ".bmp",
+      ".tiff"
+    ],
+    "videos": [
+      ".mp4",
+      ".webm",
+      ".avi",
+      ".mov"
+    ],
+    "audio": [
+      ".mp3",
+      ".wav",
+      ".ogg"
+    ],
+    "archives": [
+      ".zip",
+      ".rar",
+      ".7z",
+      ".tar",
+      ".gz"
+    ],
+    "all": [
+      ".js",
+      ".css",
+      ".html",
+      ".htm",
+      ".json",
+      ".xml",
+      ".svg",
+      ".txt",
+      ".md"
+    ],
+    "skip": []
+  },
+  "methods": {
+    "enabled": [
+      "brotli",
+      "gzip",
+      "deflate"
+    ],
+    "disabled": [
+      "lzma",
+      "lz4",
+      "zstd",
+      "sevenzip"
+    ]
+  },
+  "profiles": {
+    "fast": {
+      "description": "Fast compression with good ratios",
+      "methods": [
+        "gzip",
+        "lz4"
+      ],
+      "settings": {
+        "gzip": {
+          "level": 6
+        },
+        "lz4": {
+          "level": 1
+        }
+      }
+    },
+    "balanced": {
+      "description": "Balanced speed and compression",
+      "methods": [
+        "gzip",
+        "brotli"
+      ],
+      "settings": {
+        "gzip": {
+          "level": 9
+        },
+        "brotli": {
+          "quality": 8
+        }
+      }
+    },
+    "ultra": {
+      "description": "Maximum compression (slow)",
+      "methods": [
+        "brotli",
+        "lzma",
+        "zstd"
+      ],
+      "settings": {
+        "brotli": {
+          "quality": 11
+        },
+        "lzma": {
+          "level": 9
+        },
+        "zstd": {
+          "level": 19
+        }
+      }
+    },
+    "web": {
+      "description": "Optimized for web assets",
+      "methods": [
+        "gzip",
+        "brotli"
+      ],
+      "extensions": {
+        "include": [
+          ".js",
+          ".css",
+          ".html",
+          ".json",
+          ".svg"
+        ],
+        "exclude": [
+          ".mp4",
+          ".jpg",
+          ".png"
+        ]
+      },
+      "settings": {
+        "gzip": {
+          "level": 9
+        },
+        "brotli": {
+          "quality": 11
+        }
+      }
+    }
+  },
+  "imageOptimization": {
+    "enabled": false,
+    "png": {
+      "tools": [
+        "optipng",
+        "pngcrush"
+      ],
+      "settings": {
+        "optipng": [
+          "-o7",
+          "-strip",
+          "all"
+        ],
+        "pngcrush": [
+          "-reduce",
+          "-brute"
+        ]
+      }
+    },
+    "jpeg": {
+      "tools": [
+        "jpegoptim"
+      ],
+      "settings": {
+        "jpegoptim": [
+          "--strip-all",
+          "-m85"
+        ]
+      }
+    }
+  },
+  "reporting": {
+    "verbose": true,
+    "showProgress": true,
+    "saveReport": true,
+    "reportPath": "./compression-report.json"
+  }
+}
